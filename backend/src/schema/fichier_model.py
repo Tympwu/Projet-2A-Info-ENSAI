@@ -20,6 +20,14 @@ class DependanceSchema(BaseModel):
     version: str
 
 
+class AntiPatternSchema(BaseModel):
+    """
+    Schéma de données pour les anti-patterns
+    """
+
+    motif: str
+
+
 class FichierModel(BaseModel):
     """Agit comme un modèle de données entre le frontend et le backend.
 
@@ -61,6 +69,9 @@ class FichierReadModel(BaseModel):
     complexite: int | None = None
     score: float | None = None
     emissionCO2: float | None = None
+    liste_vulnerabilites: list[VulnerabiliteSchema] = []
+    liste_dependances: list[DependanceSchema] = []
+    liste_anti_pattern: list[AntiPatternSchema] = []
 
 
 class FichierSubmitModel(BaseModel):

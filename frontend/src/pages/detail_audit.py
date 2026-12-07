@@ -1,8 +1,8 @@
 import json
 
-import pandas as pd
 import streamlit as st
 
+from utils.affichage import afficher_audit
 from utils.api_client import api_client
 from utils.auth import exiger_connexion
 
@@ -17,28 +17,16 @@ audit = reponse["data"]
 
 st.title(f"Audit n°{audit['id']}")
 
-if audit["statut"] == "validé":
-    st.success("Audit validé ✅")
-elif audit["statut"] == "refusé":
-    st.error("Audit refusé ❌")
-else:
-    st.warning(f"Statut : {audit['statut']}")
-
 
 def formater(valeur, format_="{:.2f}", defaut="—"):
     """Formate une valeur numérique, ou renvoie un tiret si elle est absente."""
     return format_.format(valeur) if valeur is not None else defaut
 
 
-col1, col2, col3 = st.columns(3)
-col1.metric("Note /20", formater(audit.get("score"), "{:.1f}"))
-col2.metric("Émissions de CO₂ (g)", formater(audit.get("emissionCO2_total"), "{:.2g}"))
-col3.metric("Complexité", formater(audit.get("complexite_total"), "O(n^{})"))
-
 st.subheader("Détail par fichier")
-fichiers = audit.get("dossier", {}).get("liste_fichiers", [])
-if fichiers:
-    st.dataframe(pd.DataFrame(fichiers), use_container_width=True)
+dossier = audit.get("dossier", {})
+if dossier.get("liste_fichiers", []):
+    afficher_audit(audit)
 else:
     st.info("Aucun fichier dans ce dossier.")
 
