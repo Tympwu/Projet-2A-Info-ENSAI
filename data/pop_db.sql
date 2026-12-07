@@ -8,7 +8,7 @@ INSERT INTO Utilisateurs(mot_de_passe, name, email) VALUES
 ('a'     , 'jean'   , 'jean@ensai.fr'   );
 
 INSERT INTO Audit(utilisateur_id, date_audit, statut, score, complexite, emissionCO2) VALUES
-(1, '01/01/1997', 'créé'  , NULL, NULL, NULL),
+(1, '01/01/1997', 'validé'  , 20, 1, 1.5486966964468972e-9),
 (1, '02/01/1997', 'échoué', NULL, NULL, NULL),
 (2, '12/10/2004', 'refusé', 4.0 , 4   , 0.08),
 (2, '12/10/2004', 'validé', 18.2, NULL, 0   ),
@@ -17,9 +17,9 @@ INSERT INTO Audit(utilisateur_id, date_audit, statut, score, complexite, emissio
 (3, '06/30/2031', 'validé', 18.0, 1   , 0.02);
 
 INSERT INTO Fichier(audit_id, code, extension, score, complexite, emissionCO2) VALUES
-(1, 'a', '.py'  , NULL, NULL, NULL ),
+(1, 'import os  def test2(a, b):     for i in range(a):         a + b  def test3(a):     return test3(a) ', '.py'  , 0, 1, 1.5486966964468972e-9 ),
 (2, 'b', '.lock', NULL, NULL, NULL ),
-(2, 'c', '.py'  , NULL, NULL, NULL ),
+(2, 'import requests  def test(a):     print("a")', '.py'  , NULL, NULL, NULL ),
 (3, 'd', '.py'  , 8.0 , 3   , 0.03 ),
 (3, 'e', '.py'  , 4.0 , 2   , 0.02 ),
 (3, 'f', '.py'  , 6.2 , 4   , 0.03 ),

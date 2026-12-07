@@ -128,7 +128,7 @@ with st.container(horizontal_alignment="center"):
                     st.switch_page(PAGE_APRES_CONNEXION)
                 elif status_code in (401, 404):
                     logger.warning(f"Connexion refusée ({status_code}) pour {username}.")
-                    st.error(f"Connexion refusée (code {status_code}).")
+                    st.error("Connexion refusée, mot de passe ou identifiant inconnus.")
                     detail = data.get("detail") if isinstance(data, dict) else None
                     if isinstance(detail, str):
                         st.caption(detail)
