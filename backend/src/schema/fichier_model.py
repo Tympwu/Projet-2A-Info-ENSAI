@@ -7,7 +7,7 @@ class VulnerabiliteSchema(BaseModel):
     """
 
     description: str
-    score_danger: int
+    score_danger: float
 
 
 class DependanceSchema(BaseModel):
@@ -16,16 +16,8 @@ class DependanceSchema(BaseModel):
     """
 
     nom: str
-    auteur: str
-    version: str
-
-
-class AntiPatternSchema(BaseModel):
-    """
-    Schéma de données pour les anti-patterns
-    """
-
-    motif: str
+    auteur: str | None = None
+    version: str | None = None
 
 
 class FichierModel(BaseModel):
@@ -71,7 +63,15 @@ class FichierReadModel(BaseModel):
     emissionCO2: float | None = None
     liste_vulnerabilites: list[VulnerabiliteSchema] = []
     liste_dependances: list[DependanceSchema] = []
-    liste_anti_pattern: list[AntiPatternSchema] = []
+    liste_anti_pattern: list[str] = []
+
+    @field_validator(
+        "liste_vulnerabilites", "liste_dependances", "liste_anti_pattern", mode="before"
+    )
+    @classmethod
+    def liste_vide_si_absente(cls, v):
+        """Un fichier relu depuis la base n'a pas ces listes (None) : on renvoie une liste vide."""
+        return [] if v is None else v
 
 
 class FichierSubmitModel(BaseModel):

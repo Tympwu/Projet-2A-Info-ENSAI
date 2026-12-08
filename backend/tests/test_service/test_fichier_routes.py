@@ -6,7 +6,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from business_object.dependance import Dependances
 from business_object.fichier import Fichier
+from business_object.vulnerabilite import Vulnerabilite
 from controller import fichier_controller
 
 
@@ -41,3 +43,34 @@ def test_fichier_par_id(client):
 
     assert reponse.status_code == 200
     faux_service.find_fichier_by_id.assert_called_once_with(3)
+
+
+def test_fichier_avec_resultats_d_analyse(client):
+    """Les listes d'un fichier analysé sont renvoyées : score décimal, dépendance sans version,
+    anti-patterns sous forme de texte."""
+    client, faux_service = client
+    fichier = Fichier(code="x", extension=".py", id=5)
+    fichier.liste_vulnerabilites = [Vulnerabilite("CVE-2018-18074", 9.8)]
+    fichier.liste_dependances = [Dependances(nom="requests", version=None, auteur=None)]
+    fichier.liste_anti_pattern = ["Boucles imbriquées"]
+    faux_service.find_fichier_by_id.return_value = fichier
+
+    contenu = client.get("/file/5").json()
+
+    assert contenu["liste_vulnerabilites"] == [
+        {"description": "CVE-2018-18074", "score_danger": 9.8}
+    ]
+    assert contenu["liste_dependances"] == [{"nom": "requests", "auteur": None, "version": None}]
+    assert contenu["liste_anti_pattern"] == ["Boucles imbriquées"]
+
+
+def test_fichier_relu_depuis_la_base_a_des_listes_vides(client):
+    """Relu depuis la base, un fichier n'a pas ses listes (None) : l'API renvoie des listes vides."""
+    client, faux_service = client
+    faux_service.find_fichier_by_id.return_value = Fichier(code="x", extension=".py", id=6)
+
+    contenu = client.get("/file/6").json()
+
+    assert contenu["liste_vulnerabilites"] == []
+    assert contenu["liste_dependances"] == []
+    assert contenu["liste_anti_pattern"] == []
