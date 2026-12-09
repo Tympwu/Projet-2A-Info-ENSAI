@@ -1,0 +1,3 @@
+# Dépendances de meteo-cli (version 2)
+# Plus aucune dépendance externe : requests remplacé par urllib (bibliothèque standard),
+# PyYAML retiré car inutilisé.
