@@ -97,7 +97,7 @@ def afficher_audit(audit: dict, cle: str = "audit") -> None:
             "CO₂": st.column_config.NumberColumn(format="%.3f g"),
         },
         hide_index=True,
-        use_container_width=True,
+        width='stretch',
     )
 
 

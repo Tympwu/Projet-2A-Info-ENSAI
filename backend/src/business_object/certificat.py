@@ -75,5 +75,5 @@ class Certificat:
 
     def calcul_cle(self):
         """Calcul la clé crypté correspondant à l'audit et la stocke dans *self.cle*"""
-        data = f"{self.audit.id}|{self.date_delivrance}"
+        data = f"{self.audit.id}|{self.date_delivrance}|{self.audit.score}"
         self.cle = crypter_certificat(data)

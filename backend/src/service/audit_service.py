@@ -244,7 +244,7 @@ class AuditService(metaclass=Singleton):
             Audit | None : Renvoie l'audit correspondant aux données cryptées, None si le format est incorrect
         """
         cle_certificat = certificat.signature
-        message = f"{certificat.id_audit}|{certificat.date_delivrance}"
+        message = f"{certificat.id_audit}|{certificat.date_delivrance}|{certificat.score}"
         decrypt = decrypt_certificat(message, cle_certificat)
         if decrypt:
             return self.audit_dao.find_audit(certificat.id_audit)

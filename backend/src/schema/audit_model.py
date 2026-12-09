@@ -64,4 +64,5 @@ class SignatureRequest(BaseModel):
 
     signature: str
     id_audit: int
+    score: float
     date_delivrance: datetime.datetime

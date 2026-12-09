@@ -35,6 +35,9 @@ certificat_key = st.text_input("Signature du certificat")
 certificat_audit = st.number_input(
     "ID de l'audit correspondant au certificat", min_value=1, value=1
 )
+certificat_score = st.number_input(
+    "Score de l'audit correspondant au certificat", min_value=0.0, max_value=20.0, value=10.0
+)
 certificat_date = st.text_input("Date du certificat")
 
 data_ok = (certificat is not None) or ((certificat_date != "") and (certificat_key != ""))
@@ -53,8 +56,9 @@ if st.button("Vérifier certificat", type="primary", disabled=not data_ok):
             contenu["cle"] = certificat_key
             contenu["audit_id"] = certificat_audit
             contenu["date_delivrance"] = certificat_date
+            contenu["score"] = certificat_score
 
-        champs = ("cle", "audit_id", "date_delivrance")
+        champs = ("cle", "audit_id", "date_delivrance", "score")
         if not all(contenu.get(champ) for champ in champs):
             st.error("Le certificat doit contenir les champs cle, audit_id et date_delivrance.")
             st.stop()
@@ -62,9 +66,11 @@ if st.button("Vérifier certificat", type="primary", disabled=not data_ok):
         data = {
             "signature": contenu["cle"],
             "id_audit": contenu["audit_id"],
+            "score": contenu["score"],
             "date_delivrance": contenu["date_delivrance"],
         }
 
+        print(data)
         # Envoyer le certificat à vérifier au backend
         reponse = api_client.post(
             "/audit/verif_certificat",
